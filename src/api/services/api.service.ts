@@ -8,7 +8,7 @@ import {
 import { Request } from 'express';
 import { DecodedIdToken } from 'firebase-admin/auth';
 
-import { Attrs } from '../../core/utils/atts';
+import { Attributes } from '../../core/utils/attributes';
 import { AuthService } from './auth.service';
 
 @Injectable()
@@ -40,12 +40,12 @@ export class ApiService {
 
   catch({
     error,
-    attrs = new Attrs('unknown'),
+    attrs = new Attributes('unknown'),
     logger = new Logger('unknown'),
   }: {
     error: Error;
     logger: Logger;
-    attrs: Attrs;
+    attrs: Attributes;
   }) {
     if (error instanceof HttpException) {
       const status = error.getStatus();
