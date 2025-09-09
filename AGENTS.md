@@ -2,45 +2,43 @@
 
 ## Project Structure & Module Organization
 - `src/` — NestJS app code.
-  - `core/` — global modules/services (config, Prisma, Firebase, LLM, utils).
-  - `api/` — request-facing services and API composition.
-  - `app.module.ts` / `main.ts` — app wiring and bootstrap.
+  - `src/core/` — global modules/services (config, Prisma, Firebase, LLM, utils).
+  - `src/api/` — request-facing services and API composition.
+  - `src/app.module.ts`, `src/main.ts` — wiring and bootstrap.
 - `prisma/` — Prisma schema and database config.
-- `dist/` — compiled output (build artifacts).
+- `dist/` — compiled output.
 - `.env.example` — required env vars; copy to `.env` locally.
 
 ## Build, Test, and Development Commands
-- `pnpm start:dev` — run the app with watch mode.
-- `pnpm start` — start in normal mode; uses TypeScript transpile-on-run via Nest CLI.
-- `pnpm build` — compile to `dist/`.
+- `pnpm start:dev` — run the app in watch mode.
+- `pnpm start` — start via Nest CLI (ts-node transpile-on-run).
+- `pnpm build` — compile TypeScript to `dist/`.
 - `pnpm start:prod` — run compiled app from `dist/main.js`.
-- `pnpm lint` — run ESLint with auto-fix.
-- `pnpm format` — run Prettier on `src/**` and `test/**`.
-- `pnpm test` | `test:watch` | `test:cov` | `test:e2e` — Jest unit, watch, coverage, and e2e.
-- Prisma: `pnpm prisma generate`, `pnpm prisma migrate dev` (requires `DATABASE_URL`).
+- `pnpm lint` — ESLint with auto-fix; `pnpm format` — Prettier on `src/**` and `test/**`.
+- Testing: `pnpm test`, `pnpm test:watch`, `pnpm test:cov`, `pnpm test:e2e`.
+- Prisma: `pnpm prisma migrate dev` (requires `DATABASE_URL`), then `pnpm prisma generate`.
 
 ## Coding Style & Naming Conventions
-- Language: TypeScript (strict-ish). Indent with 2 spaces.
-- Prettier: single quotes, trailing commas (`.prettierrc`).
+- Language: TypeScript (strict-ish), 2-space indentation.
+- Prettier: single quotes, trailing commas (see `.prettierrc`).
 - ESLint: TypeScript rules + `simple-import-sort` for ordered imports.
-- Files: `*.module.ts`, `*.service.ts`, `*.controller.ts` (if added).
+- Filenames: `*.module.ts`, `*.service.ts`, `*.controller.ts`.
 - Classes: PascalCase; methods/vars: camelCase; enums: PascalCase; constants: UPPER_SNAKE_CASE.
 
 ## Testing Guidelines
-- Framework: Jest. Place unit tests as `*.spec.ts` near the code.
-- e2e tests live under `test/` (configure `test/jest-e2e.json`).
-- Run `pnpm test:cov`; target ≥80% line coverage for new/changed code.
+- Framework: Jest. Unit tests live next to code as `*.spec.ts`; e2e tests in `test/`.
+- Run coverage via `pnpm test:cov`; target ≥80% line coverage for new/changed code.
+- Keep tests deterministic; mock external services (Prisma, Firebase, LLM) where feasible.
 
 ## Commit & Pull Request Guidelines
-- Use Conventional Commits: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`.
-- Keep subject ≤72 chars; include scope when useful (e.g., `feat(api): add auth guard`).
+- Conventional Commits: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:` (e.g., `feat(api): add auth guard`).
 - PRs must include: concise description, linked issues, steps to test, and any schema or env changes.
-- Add screenshots or logs when behavior changes.
+- Add screenshots or logs when behavior changes; call out migrations and breaking changes.
 
 ## Security & Configuration Tips
-- Required env vars validated via Joi: `PORT`, `DATABASE_URL`, `FIREBASE_SERVICE_ACCOUNT`, `OPENAI_API_KEY`.
-- Never commit secrets. Update `.env.example` when adding new variables.
-- Database: MySQL via Prisma. After schema changes: `pnpm prisma migrate dev && pnpm prisma generate`.
+- Env vars validated via Joi: `PORT`, `DATABASE_URL`, `FIREBASE_SERVICE_ACCOUNT`, `OPENAI_API_KEY`.
+- Never commit secrets. Update `.env.example` when adding variables.
+- Database: MySQL via Prisma. After schema changes, run `pnpm prisma migrate dev && pnpm prisma generate`.
 
 ## Architecture Overview
 - `CoreModule` exports shared services (config, Prisma, Firebase, LLM).

@@ -26,6 +26,25 @@ description: "NestJS project structure and module organization guidelines"
 - Tests: `*.spec.ts` (place near the code being tested)
 - E2E tests: under `test/` directory
 
+## Provider Export Pattern
+- Use level-based `index.ts` files to organize and export providers (services, controllers)
+- Each directory level has an `index.ts` that imports from its subdirectories
+- Export providers as descriptive arrays (e.g., `askControllers`, `externalServices`, `applicationsControllers`)
+- Roll up exports at higher levels using spread syntax: `[...lowerLevelProviders]`
+- This creates a hierarchical export system matching the directory structure
+
+### Example Pattern
+```typescript
+// src/api/controllers/applications/ask/index.ts
+export const askControllers = [StoreController];
+
+// src/api/controllers/applications/index.ts  
+export const applicationsControllers = [...askControllers];
+
+// src/api/controllers/index.ts
+export const controllers = [...applicationsControllers];
+```
+
 ## Class Organization
 - Export the main class at the top of files for quick API reference
 - Place all non-exported classes below the main exported class

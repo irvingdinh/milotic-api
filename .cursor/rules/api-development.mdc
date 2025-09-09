@@ -1,0 +1,43 @@
+---
+globs: "src/api/**/*,src/core/services/**/*"
+description: "API development patterns and external service integration"
+---
+
+# API Development Patterns
+
+## Controller Design
+- Controllers contain their specific business logic using private methods and properties
+- Only reusable logic across multiple controllers should be extracted to [ApiService](mdc:src/api/services/api.service.ts)
+- Use proper HTTP status codes and response patterns
+- Implement consistent error handling via [ApiService](mdc:src/api/services/api.service.ts)
+- Follow REST conventions for endpoint naming
+
+## Authentication & Authorization
+- Use [AuthService](mdc:src/api/services/auth.service.ts) for authentication logic
+- Implement proper token validation and user context
+- Apply authentication guards consistently across protected endpoints
+
+## External Service Integration
+- **Firebase**: Use [FirebaseService](mdc:src/core/services/external/firebase.service.ts) for authentication and storage
+- **LLM**: Use [LlmService](mdc:src/core/services/external/llm.service.ts) for AI/ML operations
+- **Database**: Access via [PrismaService](mdc:src/core/services/external/prisma.service.ts) only
+- Implement proper error handling and fallback strategies for external services
+
+## Request/Response Patterns
+- Use DTOs for request validation and response serialization
+- Implement proper input validation and sanitization
+- Return consistent response formats across all endpoints
+- Use appropriate caching strategies via [CacheModule](mdc:src/core/modules/cache.module.ts)
+
+## Error Handling
+- Use utilities from [errors.ts](mdc:src/core/utils/errors.ts) for consistent error responses
+- Log errors appropriately without exposing sensitive information
+- Return meaningful error messages to clients
+- Implement proper exception filters for unhandled errors
+
+## Service Layer Patterns
+- [ApiService](mdc:src/api/services/api.service.ts) contains reusable logic shared across multiple controllers
+- Controller-specific business logic stays within the controller using private methods/properties
+- Use dependency injection for service composition
+- Implement proper async/await patterns with error handling
+- Design services to be testable and mockable
