@@ -1,0 +1,40 @@
+---
+alwaysApply: true
+description: "NestJS architecture patterns and best practices"
+---
+
+# NestJS Architecture Patterns
+
+## Module Architecture
+- **Core Module**: [CoreModule](mdc:src/core/core.module.ts) provides global services
+  - Configuration via [ConfigModule](mdc:src/core/modules/config.module.ts)
+  - Database access via [PrismaService](mdc:src/core/services/external/prisma.service.ts)
+  - External services: [FirebaseService](mdc:src/core/services/external/firebase.service.ts), [LlmService](mdc:src/core/services/external/llm.service.ts)
+- **API Module**: [ApiModule](mdc:src/api/api.module.ts) handles request/response logic
+  - [ApiService](mdc:src/api/services/api.service.ts) centralizes auth and error handling
+  - [AuthService](mdc:src/api/services/auth.service.ts) manages authentication logic
+
+## Dependency Injection
+- Use constructor injection for services
+- Apply appropriate decorators: `@Injectable()`, `@Controller()`, `@Module()`
+- Import dependencies properly in module declarations
+
+## Error Handling
+- Use [error utilities](mdc:src/core/utils/errors.ts) for consistent error responses
+- Implement proper HTTP status codes
+- Leverage NestJS built-in exception filters
+
+## Configuration Management
+- Environment variables validated via Joi in [ConfigModule](mdc:src/core/modules/config.module.ts)
+- Required variables: `PORT`, `DATABASE_URL`, `FIREBASE_SERVICE_ACCOUNT`, `OPENAI_API_KEY`
+- Never commit secrets; update [.env.example](mdc:.env.example) when adding new variables
+
+## Database Integration
+- Use Prisma ORM with MySQL database
+- After schema changes: `pnpm prisma migrate dev && pnpm prisma generate`
+- Access database through [PrismaService](mdc:src/core/services/external/prisma.service.ts)
+
+## Service Patterns
+- Keep business logic in services, not controllers
+- Use proper async/await patterns
+- Implement caching where appropriate using [CacheModule](mdc:src/core/modules/cache.module.ts)

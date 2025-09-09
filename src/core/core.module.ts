@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common';
 
-import { modules } from './modules';
+import { modules, moduleServices } from './modules';
 import { services } from './services';
 
 @Module({
   imports: [...modules],
-  providers: [...services],
+  providers: [...moduleServices, ...services],
   exports: [...services],
 })
 export class CoreModule {}

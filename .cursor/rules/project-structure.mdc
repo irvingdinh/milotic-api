@@ -1,0 +1,31 @@
+---
+alwaysApply: true
+description: "NestJS project structure and module organization guidelines"
+---
+
+# Project Structure & Module Organization
+
+## Core Directory Structure
+- `src/` — NestJS app code
+  - `core/` — global modules/services (config, Prisma, Firebase, LLM, utils)
+  - `api/` — request-facing services and API composition
+  - [app.module.ts](mdc:src/app.module.ts) / [main.ts](mdc:src/main.ts) — app wiring and bootstrap
+- [prisma/](mdc:prisma/) — Prisma schema and database config
+- `dist/` — compiled output (build artifacts)
+- [.env.example](mdc:.env.example) — required env vars; copy to `.env` locally
+
+## Module Organization
+- [CoreModule](mdc:src/core/core.module.ts) exports shared services (config, Prisma, Firebase, LLM)
+- [ApiModule](mdc:src/api/api.module.ts) composes request-level services
+- [ApiService](mdc:src/api/services/api.service.ts) centralizes auth and error handling
+
+## File Naming Convention
+- Modules: `*.module.ts`
+- Services: `*.service.ts` 
+- Controllers: `*.controller.ts`
+- Tests: `*.spec.ts` (place near the code being tested)
+- E2E tests: under `test/` directory
+
+## Class Organization
+- Export the main class at the top of files for quick API reference
+- Place all non-exported classes below the main exported class

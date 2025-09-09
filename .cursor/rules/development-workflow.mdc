@@ -1,0 +1,47 @@
+---
+description: "Development workflow, commit conventions, and build processes"
+---
+
+# Development Workflow & Conventions
+
+## Build & Development Commands
+- `pnpm start:dev` — run the app with watch mode (development)
+- `pnpm start` — start in normal mode (TypeScript transpile-on-run)
+- `pnpm build` — compile to `dist/` directory
+- `pnpm start:prod` — run compiled app from `dist/main.js`
+- `pnpm lint` — run ESLint with auto-fix
+- `pnpm format` — run Prettier on `src/**` and `test/**`
+
+## Prisma Database Commands
+- `pnpm prisma generate` — generate Prisma client
+- `pnpm prisma migrate dev` — create and apply migration (requires `DATABASE_URL`)
+- `pnpm prisma studio` — open Prisma Studio for database inspection
+
+## Commit Convention
+Use Conventional Commits format:
+- `feat:` — new features
+- `fix:` — bug fixes  
+- `chore:` — maintenance tasks
+- `docs:` — documentation changes
+- `refactor:` — code refactoring
+- `test:` — adding or updating tests
+
+### Commit Guidelines
+- Keep subject line ≤72 characters
+- Include scope when useful: `feat(api): add auth guard`
+- Use present tense: "add feature" not "added feature"
+- Reference issues when applicable
+
+## Pull Request Requirements
+- **Description**: Concise explanation of changes
+- **Linked Issues**: Reference related issue numbers
+- **Testing Steps**: Clear instructions for testing changes
+- **Schema Changes**: Document any database schema modifications
+- **Environment Changes**: Note any new environment variables
+- **Screenshots/Logs**: Include when behavior changes are visible
+
+## Security Best Practices
+- Never commit secrets or API keys
+- Update [.env.example](mdc:.env.example) when adding new environment variables
+- Validate all environment variables in [ConfigModule](mdc:src/core/modules/config.module.ts)
+- Use proper authentication and authorization patterns

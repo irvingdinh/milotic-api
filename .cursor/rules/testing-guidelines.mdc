@@ -1,0 +1,69 @@
+---
+globs: "*.spec.ts,test/**/*"
+description: "Jest testing guidelines and best practices"
+---
+
+# Testing Guidelines
+
+## Framework & Structure
+- Framework: Jest with TypeScript support
+- Unit tests: Place `*.spec.ts` files near the code being tested
+- Integration tests: Place in [test/](mdc:test/) directory (serves as testing tool alternative to Postman/HTTP clients)
+- Configuration: [jest.config.js](mdc:jest.config.js) for unit tests, `test/jest-e2e.json` for integration tests
+
+## Testing Commands
+- `pnpm test` — run unit tests
+- `pnpm test:watch` — run tests in watch mode
+- `pnpm test:cov` — run tests with coverage report
+- `pnpm test:e2e` — run integration tests (alternative to manual API testing with Postman)
+
+## Test Organization
+- **Integration tests** ([test/](mdc:test/) folder): Include only one test with full payload (happy path) unless instructed otherwise
+  - Serve as automated alternatives to manual API testing with Postman/HTTP clients
+  - Test complete request/response cycles through the API
+- **Unit tests** (co-located `*.spec.ts`): Focus on individual functions/methods and business logic
+
+## Coverage Requirements
+- Target ≥80% line coverage for new/changed code
+- Use `pnpm test:cov` to generate coverage reports
+- Focus on testing critical business logic and edge cases
+
+## Test Structure
+
+### Unit Tests (co-located `*.spec.ts`)
+```typescript
+describe('ServiceName', () => {
+  let service: ServiceName;
+  
+  beforeEach(async () => {
+    // Setup test module
+  });
+
+  describe('methodName', () => {
+    it('should handle happy path', () => {
+      // Test implementation
+    });
+  });
+});
+```
+
+### Integration Tests ([test/](mdc:test/) folder)
+```typescript
+describe('API Endpoint Integration', () => {
+  let app: INestApplication;
+  
+  beforeAll(async () => {
+    // Setup full application context
+  });
+
+  it('should handle complete request/response cycle', () => {
+    // Full payload test (alternative to Postman)
+  });
+});
+```
+
+## Mocking & Setup
+- **Unit Tests**: Use Jest mocking for external dependencies and database calls
+- **Integration Tests**: Set up full application context with real services for comprehensive API testing
+- Use NestJS testing utilities (`Test.createTestingModule()`) for both test types
+- Integration tests serve as development tool to verify API functionality without external HTTP clients
