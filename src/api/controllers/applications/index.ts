@@ -1,4 +1,7 @@
 import { askControllers } from './ask';
 import { rewriteControllers } from './rewrite';
 
-export const applicationsControllers = [...askControllers, ...rewriteControllers];
+export const applicationsControllers = [
+  ...askControllers,
+  ...rewriteControllers,
+];

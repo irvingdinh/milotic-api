@@ -9,7 +9,7 @@ import {
 import type { Request, Response } from 'express';
 import Joi from 'joi';
 
-import { LlmService } from '../../../../core/services/external/llm.service';
+import { OpenAIService } from '../../../../core/services/external/openai.service';
 import { serializeError } from '../../../../core/utils/errors';
 import { ApiService } from '../../../services/api.service';
 
@@ -17,7 +17,7 @@ import { ApiService } from '../../../services/api.service';
 export class StoreController {
   constructor(
     private readonly apiService: ApiService,
-    private readonly llmService: LlmService,
+    private readonly openAIService: OpenAIService,
   ) {}
 
   @Post()
@@ -36,8 +36,7 @@ export class StoreController {
     try {
       await this.apiService.setThrottle(decodedIdToken.uid);
 
-      const openai = this.llmService.openAI();
-      const stream = await openai.responses.create({
+      const stream = await this.openAIService.createTextResponse({
         model: 'gpt-5-nano',
         instructions: systemInstructions,
         input: `<user-content>${value.text}</user-content>`,
